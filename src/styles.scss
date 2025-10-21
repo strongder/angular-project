@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'ng-zorro-antd/ng-zorro-antd.min.css';
+/* Global styles & tokens (moved here so all components can use them) */
+:root{
+	--bg: #f7fafc;
+	--card: #ffffff;
+	--muted: #6b7280;
+	--brand: #2563eb;
+	--brand-600: #1e40af;
+	--accent: #2dd4bf;
+	--surface-shadow: 0 6px 24px rgba(16,24,40,0.08);
+	--radius: 10px;
+}
+
+html,body { height:100%; }
+body{ margin:0; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:#0f172a }
+
+/* small utility */
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; border:0; cursor:pointer }
+.btn-primary{ background:var(--brand); color:#fff }
+.btn-ghost{ background:transparent; color:var(--brand-600); border:1px solid rgba(30,64,175,0.08) }
+
+/* page container helper used by app */
+.page-content{ max-width:1100px; margin: 24px auto; padding: 0 16px }
+
+/* small resets for tables inside components */
+table{ border-collapse: collapse }
+

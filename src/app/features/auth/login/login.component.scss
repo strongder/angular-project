@@ -1,0 +1,75 @@
+.login-container {
+  max-width: 500px; /* Thu nhỏ để tập trung form */
+  margin: 80px auto; /* Căn giữa màn hình */
+  padding: 32px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-container h2 {
+  margin: 0 0 30px 0;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  color: #333;
+}
+
+nz-form-item {
+  margin-bottom: 16px;
+}
+
+input[nz-input] {
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid #d9d9d9;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input[nz-input]:focus {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+button[nz-button] {
+  width: 20%;
+  height: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  background-color: #1890ff;
+  color: #fff;
+  border-radius: 6px;
+  border: none;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button[nz-button]:hover:not([disabled]) {
+  background-color: #40a9ff;
+  transform: translateY(-1px);
+}
+
+button[nz-button][disabled] {
+  background-color: #d9d9d9;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Responsive mobile */
+@media (max-width: 480px) {
+  .login-container {
+    margin: 40px 16px;
+    padding: 24px;
+  }
+
+  .login-container h2 {
+    font-size: 24px;
+  }
+}

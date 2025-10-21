@@ -1,0 +1,115 @@
+<div
+  class="btn-wrappers"
+  nz-flex
+  [nzJustify]="'space-between'"
+  [nzAlign]="'center'"
+  style="padding: 0 16px;"
+>
+  <div>
+    <h2 class="font-bold text-lg mb-0">Danh sách khách hàng</h2>
+    <p class="text-gray-500 mb-0">
+      Quản lý thông tin khách hàng trong hệ thống
+    </p>
+  </div>
+
+  <div>
+    <button nz-button nzType="primary" (click)="openNewForm()">
+      <span>+ Thêm khách hàng</span>
+    </button>
+  </div>
+</div>
+
+<nz-card style="width: 100%">
+  <nz-table
+    class="table"
+    #customerTable
+    [nzData]="customers"
+    [nzLoading]="loading"
+    [nzTotal]="pagination.totalElements"
+    [nzFrontPagination]="false"
+    [nzPageSize]="pagination.pageSize"
+    [nzPageIndex]="pagination.page"
+    (nzPageIndexChange)="onChangePage($event)"
+    [nzShowPagination]="true"
+  >
+    <thead class="thead">
+      <tr class="tr">
+        <th class="th">Mã định danh</th>
+        <th class="th">Họ tên</th>
+        <th class="th">Số điện thoại</th>
+        <th class="th">Email</th>
+        <th class="th">Thành phố</th>
+        <th class="th">Quốc gia</th>
+        <th class="th">Trạng thái</th>
+        <th class="th">Hành động</th>
+      </tr>
+    </thead>
+    <tbody class="tbody">
+      <tr *ngFor="let customer of customers">
+        <td class="text-ellipsis">{{ customer.title }}</td>
+        <td class="text-ellipsis" nz-tooltip>
+          {{ customer.fullName }}
+        </td>
+        <td>{{ customer.phone }}</td>
+        <td class="text-ellipsis" nz-tooltip>
+          {{ customer?.email || "-" }}
+        </td>
+        <td>{{ customer?.city || "-" }}</td>
+        <td>{{ customer?.country || "-" }}</td>
+        <td>{{ customer.status | customerStatus }}</td>
+
+        <td>
+          <button>
+            <nz-icon
+              style="color: blue"
+              nzType="eye"
+              nzTheme="outline"
+              (click)="openViewDetail(customer.id)"
+            ></nz-icon>
+          </button>
+          <button>
+            <nz-icon
+              style="color: green"
+              nzType="edit"
+              nzTheme="outline"
+              (click)="showFormModal(customer.id)"
+            ></nz-icon>
+          </button>
+          <button>
+            <nz-icon
+              style="color: red"
+              nzType="delete"
+              nzTheme="outline"
+              (click)="confirmDelete(customer.id.id)"
+            ></nz-icon>
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <customer-detail
+    [isVisible]="isViewDetail"
+    [customerId]="selectedCustomerId"
+    (closed)="handleViewClosed()"
+  ></customer-detail>
+
+  <nz-modal
+    [(nzVisible)]="isFormVisible"
+    [nzTitle]="selectedCustomerId ? 'Cập nhật khách hàng' : 'Thêm khách hàng'"
+    (nzOnCancel)="cancelForm()"
+    (nzOnOk)="submitForm()"
+    [nzOkText]="'Lưu'"
+    [nzCancelText]="'Thoát'"
+  >
+    <ng-container *nzModalContent>
+      <customer-form
+        [customerId]="selectedCustomerId"
+        (formSubmitted)="reloadAfterSubmit()"
+        #customerFormComponent
+      ></customer-form>
+    </ng-container>
+  </nz-modal>
+
+  
+</nz-card>

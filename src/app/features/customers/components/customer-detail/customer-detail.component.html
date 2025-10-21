@@ -1,0 +1,45 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="'Thông tin khách hàng'"
+  (nzOnCancel)="handleCancel()"
+  [nzCancelText]="'Đóng'"
+  [nzOkText]="'Xác nhận'"
+  
+>
+  <ng-container *nzModalContent>
+    <ng-container *ngIf="customer; else noData">
+      <div nz-row nzGutter="16">
+        <div nz-col nzSpan="12">
+          <p><strong>Họ và tên:</strong> {{ customer.fullName }}</p>
+          <p><strong>Tên đăng nhập:</strong> {{ customer.username || "-" }}</p>
+          <p><strong>Mã định danh:</strong> {{ customer.title || "-" }}</p>
+          <p><strong>Email:</strong> {{ customer.email || "-" }}</p>
+          <p><strong>Số điện thoại:</strong> {{ customer.phone || "-" }}</p>
+          <p>
+            <strong>Trạng thái:</strong>
+            {{ customer.status | customerStatus }}
+          </p>
+          <p><strong>Ghi chú:</strong> {{ customer.note || "-" }}</p>
+        </div>
+        <div nz-col nzSpan="12">
+          <p><strong>Quốc gia:</strong> {{ customer.country || "-" }}</p>
+          <p><strong>Thành phố:</strong> {{ customer.city || "-" }}</p>
+          <p><strong>Địa chỉ:</strong> {{ customer.address || "-" }}</p>
+          <p><strong>Địa chỉ 2:</strong> {{ customer.address2 || "-" }}</p>
+          <p><strong>Mã bưu chính:</strong> {{ customer.zip || "-" }}</p>
+          <p>
+            <strong>Ngày tạo:</strong>
+            {{ customer.createdTime | dateFormat }}
+          </p>
+          <p>
+            <strong>Người tạo:</strong> {{ customer.createdBy.id | nameById | async }}
+          </p>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #noData>
+      <div class="text-center text-gray-500">Không có dữ liệu khách hàng</div>
+    </ng-template>
+  </ng-container>
+</nz-modal>

@@ -1,0 +1,23 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f6fa;
+}
+
+header-layout {
+  width: 100%;
+}
+
+footer-layout {
+  width: 100%;
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .page-content {
+    padding: 16px 4px;
+    max-width: 100%;
+    border-radius: 0;
+  }
+}

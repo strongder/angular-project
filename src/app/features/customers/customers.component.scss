@@ -1,0 +1,13 @@
+.text-ellipsis {
+  max-width: 150px; /* tuỳ chỉnh theo cột */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table {
+  button{
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}

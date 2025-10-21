@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Nguyen Van A", "email": "a@example.com", "phone": "0912345678", "phongban": "HR" },
+  { "id": 2, "name": "Tran Thi B", "email": "b@example.com", "phone": "0987654321", "phongban": "IT" },
+  { "id": 3, "name": "Le Van C", "email": "c@example.com", "phone": "0909123456", "phongban": "Sales" }
+]
